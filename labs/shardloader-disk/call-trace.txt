@@ -1,0 +1,32 @@
+SHARDLOADER v1.0 | Campaign I | MediumInstStart.exe
+
+Figure 8: x86 instruction (process VA)
+6f1014b9  e8 32 fc ff ff   call 0x6f1010f0
+
+The signed little-endian rel32 is -974. The next instruction is at
+0x6f1014be, so the destination is 0x6f1014be - 0x3ce = 0x6f1010f0.
+Acronis annotates the internal call as "Persistence and Staging".
+This instruction identifies a waypoint after the event check. Its target
+is internal, not the address of the Windows file-copy function.
+
+Figure 9: decompiler transcription (two nonadjacent statements)
+GetModuleFileNameW(0, Filename, 0x104u);
+CopyFileW(Filename, L"C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe", 1);
+
+Here double backslashes are C string escaping. Filename is the same local
+buffer at both sites. Passing zero for the module returns the path of the
+current process executable. The last argument asks Windows to fail if the
+destination already exists. Figure 9 prints neither the copy instruction's
+address or bytes nor a post-call result. Its directory path is literal.
+
+Figure 10: Explorer observation
+Folder     C:\ProgramData\IDM\logs
+Name       MediumInstStart
+Type       Application
+Size       72 KB
+Column     Date modified
+Value      5/14/2025 12:59 PM
+
+Explorer shows the short display name and a rounded size. The extension
+comes from Figure 9. The modification time does not date this copy.
+The acquired destination's hash and creation time are unknown.

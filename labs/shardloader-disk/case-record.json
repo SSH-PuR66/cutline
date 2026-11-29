@@ -1,0 +1,58 @@
+{
+  "sample": {
+    "family": "SHARDLOADER",
+    "variant": "v1.0",
+    "campaign": "I",
+    "dll": "SolidPDFCreator.dll",
+    "dll_sha256_reported": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a"
+  },
+  "target": {
+    "destination": "C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe",
+    "source_value": "Filename",
+    "source_origin": "GetModuleFileNameW(NULL, Filename, 0x104)",
+    "copy_operation": "CopyFileW",
+    "fail_if_exists": true,
+    "copy_return_value_observed": null,
+    "destination_sha256_observed": null
+  },
+  "instruction": {
+    "source": "Figure 8",
+    "va": "0x6f1014b9",
+    "bytes": "e8 32 fc ff ff",
+    "next_va": "0x6f1014be",
+    "signed_displacement": -974,
+    "destination_va": "0x6f1010f0",
+    "scope": "Call after the event check. The publisher labels it Persistence and Staging. Figure 9 supplies decompiled calls with no visible copy-site address."
+  },
+  "explorer": {
+    "source": "Figure 10",
+    "breadcrumb": "This PC > Local Disk (C:) > ProgramData > IDM > logs",
+    "display_name": "MediumInstStart",
+    "type_displayed": "Application",
+    "size_displayed": "72 KB",
+    "date_modified_displayed": "5/14/2025 12:59 PM",
+    "creation_time_observed": null
+  },
+  "comparison": {
+    "candidate_sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025",
+    "applies_to": "Campaign I proposal executable in Acronis indicators, published as Hydropower Cooperation Project Proposal.exe. Compare against an independently acquired destination."
+  },
+  "sources": {
+    "acronis": "https://www.acronis.com/en/tru/posts/mustang-panda-targets-indias-government-and-energy-sectors/",
+    "figure8": {
+      "url": "https://staticfiles.acronis.com/images/content/c25696257baf648ffd34ccbc8613750f.png",
+      "sha256": "b7c6379269d08b56c0e6e7eca8d648885c120b3b3ca44e23b7ea9bec99bbe9f9"
+    },
+    "figure9": {
+      "url": "https://staticfiles.acronis.com/images/content@2x/4574bb0bada8a9af698d30ec4dc939a2.png",
+      "sha256": "17795d9e30dcc6f77e8eacbd12f25c60ec009ed16754d6ee0d739a85959e6daa"
+    },
+    "figure10": {
+      "url": "https://staticfiles.acronis.com/images/content@2x/d733feccdb9fca88e72c881fc49f35e0.png",
+      "sha256": "d2330b4d6f00a24f713f5441062aeaf958eeee1b44b97c7fb73b8fd0e558788c"
+    },
+    "ibm": "https://www.ibm.com/think/x-force/trapping-a-mustang-panda",
+    "get_module_file_name_w": "https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamew",
+    "copy_file_w": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfilew"
+  }
+}

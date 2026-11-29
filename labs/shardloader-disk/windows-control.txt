@@ -1,0 +1,4 @@
+Destination initially absent: copy succeeded.
+Destination SHA-256 after first call:  e6f318ee01e07fa755234b6fed29b8170a6a5ad906877f2870c987effdb1573d
+Destination already present: copy failed with Windows error 80 (ERROR_FILE_EXISTS).
+Destination SHA-256 after second call: e6f318ee01e07fa755234b6fed29b8170a6a5ad906877f2870c987effdb1573d

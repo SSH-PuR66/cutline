@@ -2,6 +2,10 @@
 
 **Created and maintained by [Sergio Rodriguez (SSH-PuR66)](https://github.com/SSH-PuR66).**
 
+**[How SHARDLOADER writes MediumInstStart.exe](labs/shardloader-disk/README.md)**
+
+Follow the source buffer in a decompiled copy call to the 72 KB application Acronis found under `C:\ProgramData\IDM\logs`. The evidence includes the reported input hashes, the Explorer record, and a Windows file-collision test. [Read the case](https://sergrdz.pages.dev/labs/binary-boundary/shardloader-disk/).
+
 **[Why SHARDLOADER checks a Windows event](labs/shardloader-event/README.md)**
 
 Acronis captured a named Event in a Mustang Panda investigation. Eleven x86 instructions show how the loader uses the Windows status and the saved handle to decide whether to return. The case files include an independent decode and a three-call Windows control. [Read the illustrated study](https://sergrdz.pages.dev/labs/binary-boundary/shardloader-event/).

@@ -36,3 +36,5 @@ python labs/shardloader-event/verify.py
 ```
 
 Use `--llvm-bin "C:\Program Files\LLVM\bin"` for an LLVM installation outside the path. Optionally pass the publisher’s saved PNG to `--figure8` to check it against the recorded image hash. The verifier places the transcribed bytes into a temporary unlinked object, disassembles it, and checks every line against the recorded output. No malware binary is needed. [Verifier](verify.py)
+
+Follow the same specimen onto disk in [How SHARDLOADER writes MediumInstStart.exe](../shardloader-disk/README.md).
