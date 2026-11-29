@@ -15,7 +15,8 @@
     "copy_operation": "CopyFileW",
     "fail_if_exists": true,
     "copy_return_value_observed": null,
-    "destination_sha256_observed": null
+    "destination_sha256_observed": null,
+    "observation_scope": "Static CopyFileW arguments. Observed files are recorded separately for each capture."
   },
   "instruction": {
     "source": "Figure 8",
@@ -33,7 +34,13 @@
     "type_displayed": "Application",
     "size_displayed": "72 KB",
     "date_modified_displayed": "5/14/2025 12:59 PM",
-    "creation_time_observed": null
+    "creation_time_observed": null,
+    "file_sha256_observed": null,
+    "writer_process_observed": null,
+    "size_bytes_if_rounded_up": {
+      "min_inclusive": 72705,
+      "max_inclusive": 73728
+    }
   },
   "comparison": {
     "candidate_sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025",
@@ -45,7 +52,16 @@
     "destination_figure": "Figure 10",
     "destination_size_displayed": "72 KB",
     "pictured_files_same_contents": false,
-    "campaign_i_same_execution_hash_comparison": null,
+    "campaign_i_same_execution_hash_comparison": {
+      "analysis_id": "cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0_Zenbox",
+      "host_and_destination_sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025",
+      "size_bytes_by_digest": 1574184,
+      "matched": true,
+      "captured_destination": "C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe",
+      "writer_process_image": "C:\\Users\\user\\AppData\\Local\\Temp\\4vrj2cvd.cwc\\Hydropower Cooperation Project Proposal\\Project Proposal.exe",
+      "writer_pid": 5480,
+      "matches_figure_10_display_size": false
+    },
     "interpretation": "The two pictured files differ in size. Neither screenshot provides a same-execution destination digest or establishes which run produced Figure 10."
   },
   "sources": {
@@ -71,7 +87,11 @@
     },
     "dll_static_report": "https://tria.ge/260702-lkvvhsft9x/static1",
     "host_static_report": "https://tria.ge/250906-sx9mrshm9w/static1",
-    "hydropower_url_task": "https://any.run/report/3d4d3df7e90b4f818d8da82d8e5547486260906f1842c183a8af9b9c17f9071b/2ba1b201-4e4b-4156-bee9-1665bf859e70"
+    "hydropower_url_task": "https://any.run/report/3d4d3df7e90b4f818d8da82d8e5547486260906f1842c183a8af9b9c17f9071b/2ba1b201-4e4b-4156-bee9-1665bf859e70",
+    "vt_hydropower_zip_behaviors": "https://www.virustotal.com/gui/file/cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0/behavior",
+    "vt_campaign_i_dll_behaviors": "https://www.virustotal.com/gui/file/ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a/behavior",
+    "otx_hydropower_zip": "https://otx.alienvault.com/api/v1/indicators/file/cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0/analysis",
+    "explorer_size_rounding": "https://devblogs.microsoft.com/oldnewthing/20110315-00/?p=11223"
   },
   "copy_site": {
     "image_sha256": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a",
@@ -113,5 +133,16 @@
       }
     ],
     "basis": "Each behavioral report identifies the executed host under General and the full destination path and digest under Downloads."
+  },
+  "file_write_evidence": {
+    "sandbox_records": "vt-writer-records.json",
+    "independent_destination_record": "otx-destination.json",
+    "verification_output": "writer-record-check.txt",
+    "known_campaign_i_destination_sha256s": [
+      "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025",
+      "c4815ead0abe44972ae918cab9b21289b29cf5d3471fe102c27e1a86601a729c",
+      "3fa4912eb43fc304652d7b01f118589259861e2d628fa7c86193e54d5f987670"
+    ],
+    "figure_10_identity": "unresolved"
   }
 }

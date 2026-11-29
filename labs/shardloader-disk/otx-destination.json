@@ -1,0 +1,18 @@
+{
+  "report": "https://otx.alienvault.com/api/v1/indicators/file/cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0/analysis",
+  "analysis_datetime_as_reported": "2026-07-01T10:10:38",
+  "input_zip_sha256": "cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0",
+  "archive_member_hashes": {
+    "Project Proposal.exe": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025",
+    "SolidPDFCreator.dll": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a"
+  },
+  "destination_path_in_write_files_and_dropped": "C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe",
+  "destination_sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025",
+  "destination_size_bytes": 1574184,
+  "destination_version_info": {
+    "FileDescription": "Solid PDF Creator",
+    "FileVersion": "9.0.2479.1",
+    "CompanyName": "Solid Documents, LLC"
+  },
+  "writer_pid_field_as_reported": ""
+}

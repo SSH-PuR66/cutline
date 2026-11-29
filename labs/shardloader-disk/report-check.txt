@@ -11,4 +11,4 @@ https://tria.ge/260702-lkvvhsft9x/static1
   Campaign I DLL: 181,760 bytes. SHA-256 ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a
   Imports KERNEL32!GetModuleFileNameW
   Imports KERNEL32!CopyFileW
-Campaign I: these reports supply no captured destination digest.
+This Triage check covers the Myanmar drops and the Campaign I DLL imports. See vt-writer-records.json for Campaign I disk captures.

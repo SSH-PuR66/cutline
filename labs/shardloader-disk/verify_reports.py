@@ -116,7 +116,7 @@ def main():
         if symbol not in kernel32["imports"]:
             raise ValueError(f"Missing KERNEL32 import {symbol}")
         print(f"  Imports KERNEL32!{symbol}")
-    print("Campaign I: these reports supply no captured destination digest.")
+    print("This Triage check covers the Myanmar drops and the Campaign I DLL imports. See vt-writer-records.json for Campaign I disk captures.")
 
 
 if __name__ == "__main__":

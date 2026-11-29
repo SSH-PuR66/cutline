@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "collection": "Public VirusTotal behavior pages and dropped file metadata for the SHA-256 of the Hydropower archive and its Campaign I DLL.",
+  "assessed_date": "2026-11-28",
+  "scope": "One provider run per analysis_id. Non-null drop rows preserve the matching filename, digest, and any process fields from attributes.files_dropped. Process tree rows preserve the matching writer process and its files_written entry. File metadata is joined on the entire dropped SHA-256. Runtime event timestamps are not furnished by these rows.",
+  "inputs": {
+    "archive": {
+      "sha256": "cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0",
+      "behavior_url": "https://www.virustotal.com/gui/file/cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0/behavior"
+    },
+    "dll": {
+      "sha256": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a",
+      "behavior_url": "https://www.virustotal.com/gui/file/ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a/behavior"
+    }
+  },
+  "displayed_file": {
+    "source": "Acronis Figure 10",
+    "url": "https://staticfiles.acronis.com/images/content@2x/d733feccdb9fca88e72c881fc49f35e0.png",
+    "displayed_size": "72 KB",
+    "min_bytes_if_rounded_up_kib": 72705,
+    "max_bytes_if_rounded_up_kib": 73728,
+    "sha256": null,
+    "writer": null
+  },
+  "reports": [
+    {
+      "input": "archive",
+      "input_sha256": "cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0",
+      "analysis_id": "cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0_CAPE Sandbox",
+      "sandbox_name": "CAPE Sandbox",
+      "analysis_date_utc": "2026-05-28T05:49:55Z",
+      "files_dropped_count": 3,
+      "drop": {
+        "path": "MediumInstStart.exe",
+        "sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025",
+        "process_name": "\"C:\\Users\\<USER>\\AppData\\Local\\Temp\\Hydropower Cooperation Project Proposal/Project Proposal.exe\"",
+        "process_id": "3272"
+      },
+      "process_tree_writer": {
+        "process_id": "3272",
+        "name": "\"C:\\Users\\<USER>\\AppData\\Local\\Temp\\Hydropower Cooperation Project Proposal/Project Proposal.exe\"",
+        "files_written_path": "C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe"
+      },
+      "dropped_file_object": {
+        "sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025",
+        "size_bytes": 1574184,
+        "original_name": "Solid PDF Creator",
+        "description": "Solid PDF Creator",
+        "file_version": "9.0.2479.1",
+        "details_url": "https://www.virustotal.com/gui/file/fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025/details"
+      }
+    },
+    {
+      "input": "archive",
+      "input_sha256": "cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0",
+      "analysis_id": "cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0_VirusTotal Jujubox",
+      "sandbox_name": "VirusTotal Jujubox",
+      "analysis_date_utc": "2026-05-28T05:12:58Z",
+      "files_dropped_count": 0,
+      "drop": null,
+      "process_tree_writer": null,
+      "dropped_file_object": null
+    },
+    {
+      "input": "archive",
+      "input_sha256": "cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0",
+      "analysis_id": "cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0_VirusTotal Observer",
+      "sandbox_name": "VirusTotal Observer",
+      "analysis_date_utc": "2026-05-28T05:12:55Z",
+      "files_dropped_count": 0,
+      "drop": null,
+      "process_tree_writer": null,
+      "dropped_file_object": null
+    },
+    {
+      "input": "archive",
+      "input_sha256": "cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0",
+      "analysis_id": "cd9397797216fd4c08df324937509124e57258328c8e4c6d795c6a2cd25b69b0_Zenbox",
+      "sandbox_name": "Zenbox",
+      "analysis_date_utc": "2026-05-28T05:17:55Z",
+      "files_dropped_count": 5,
+      "drop": {
+        "path": "C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe",
+        "sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025",
+        "process_name": "C:\\Users\\user\\AppData\\Local\\Temp\\4vrj2cvd.cwc\\Hydropower Cooperation Project Proposal\\Project Proposal.exe",
+        "process_id": "5480"
+      },
+      "process_tree_writer": {
+        "process_id": "5480",
+        "name": "\"C:\\Users\\user\\AppData\\Local\\Temp\\4vrj2cvd.cwc\\Hydropower Cooperation Project Proposal\\Project Proposal.exe\"",
+        "files_written_path": "C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe"
+      },
+      "dropped_file_object": {
+        "sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025",
+        "size_bytes": 1574184,
+        "original_name": "Solid PDF Creator",
+        "description": "Solid PDF Creator",
+        "file_version": "9.0.2479.1",
+        "details_url": "https://www.virustotal.com/gui/file/fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025/details"
+      },
+      "extracted_pair": {
+        "Project Proposal.exe": {
+          "path": "C:\\Users\\user\\AppData\\Local\\Temp\\4vrj2cvd.cwc\\Hydropower Cooperation Project Proposal\\Project Proposal.exe",
+          "sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025"
+        },
+        "SolidPDFCreator.dll": {
+          "path": "C:\\Users\\user\\AppData\\Local\\Temp\\4vrj2cvd.cwc\\Hydropower Cooperation Project Proposal\\SolidPDFCreator.dll",
+          "sha256": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a"
+        }
+      }
+    },
+    {
+      "input": "dll",
+      "input_sha256": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a",
+      "analysis_id": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a_C2AE",
+      "sandbox_name": "C2AE",
+      "analysis_date_utc": "2026-05-28T06:19:49Z",
+      "files_dropped_count": 1,
+      "drop": {
+        "path": "%ProgramData%\\IDM\\logs\\MediumInstStart.exe",
+        "sha256": "3fa4912eb43fc304652d7b01f118589259861e2d628fa7c86193e54d5f987670"
+      },
+      "process_tree_writer": null,
+      "dropped_file_object": {
+        "sha256": "3fa4912eb43fc304652d7b01f118589259861e2d628fa7c86193e54d5f987670",
+        "size_bytes": 45056,
+        "original_name": "RUNDLL32.EXE",
+        "description": "Windows host process (Rundll32)",
+        "file_version": "6.1.7601.23755 (win7sp1_ldr.170330-0600)",
+        "details_url": "https://www.virustotal.com/gui/file/3fa4912eb43fc304652d7b01f118589259861e2d628fa7c86193e54d5f987670/details"
+      }
+    },
+    {
+      "input": "dll",
+      "input_sha256": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a",
+      "analysis_id": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a_CAPA",
+      "sandbox_name": "CAPA",
+      "analysis_date_utc": "2026-10-27T04:08:25Z",
+      "files_dropped_count": 0,
+      "drop": null,
+      "process_tree_writer": null,
+      "dropped_file_object": null
+    },
+    {
+      "input": "dll",
+      "input_sha256": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a",
+      "analysis_id": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a_CAPE Sandbox",
+      "sandbox_name": "CAPE Sandbox",
+      "analysis_date_utc": "2026-05-29T01:56:39Z",
+      "files_dropped_count": 0,
+      "drop": null,
+      "process_tree_writer": null,
+      "dropped_file_object": null
+    },
+    {
+      "input": "dll",
+      "input_sha256": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a",
+      "analysis_id": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a_Yomi Hunter",
+      "sandbox_name": "Yomi Hunter",
+      "analysis_date_utc": "2026-07-02T20:16:02Z",
+      "files_dropped_count": 0,
+      "drop": null,
+      "process_tree_writer": null,
+      "dropped_file_object": null
+    },
+    {
+      "input": "dll",
+      "input_sha256": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a",
+      "analysis_id": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a_Zenbox",
+      "sandbox_name": "Zenbox",
+      "analysis_date_utc": "2026-05-28T05:18:29Z",
+      "files_dropped_count": 3,
+      "drop": {
+        "path": "C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe",
+        "sha256": "c4815ead0abe44972ae918cab9b21289b29cf5d3471fe102c27e1a86601a729c",
+        "process_name": "C:\\Windows\\SysWOW64\\rundll32.exe",
+        "process_id": "6476"
+      },
+      "process_tree_writer": {
+        "process_id": "6476",
+        "name": "C:\\Windows\\SysWOW64\\rundll32.exe rundll32.exe C:\\Users\\user\\Desktop\\readme.dll,?GetSPApp@@YAAAVCSPApp@@XZ",
+        "files_written_path": "C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe"
+      },
+      "dropped_file_object": {
+        "sha256": "c4815ead0abe44972ae918cab9b21289b29cf5d3471fe102c27e1a86601a729c",
+        "size_bytes": 41984,
+        "original_name": "RUNDLL32.EXE",
+        "description": "Windows host process (Rundll32)",
+        "file_version": "10.0.22621.1 (WinBuild.160101.0800)",
+        "details_url": "https://www.virustotal.com/gui/file/c4815ead0abe44972ae918cab9b21289b29cf5d3471fe102c27e1a86601a729c/details"
+      }
+    }
+  ]
+}

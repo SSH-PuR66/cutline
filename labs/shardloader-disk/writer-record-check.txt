@@ -1,0 +1,6 @@
+Source-export check: all selected fields match the four original JSON collections.
+archive / CAPE Sandbox: Solid PDF Creator, 1,574,184 bytes (1,538 KiB rounded up); writer PID 3272.
+archive / Zenbox: Solid PDF Creator, 1,574,184 bytes (1,538 KiB rounded up); writer PID 5480.
+dll / C2AE: RUNDLL32.EXE, 45,056 bytes (44 KiB rounded up); writer PID absent from row.
+dll / Zenbox: RUNDLL32.EXE, 41,984 bytes (41 KiB rounded up); writer PID 6476.
+Nine reported sandbox summaries; four destination rows; no 72 KB file identified.
