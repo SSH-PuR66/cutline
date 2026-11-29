@@ -1,0 +1,8 @@
+python314.dll  SHA-256 18310593c50ad109fc5c95db1fd5c92ecec9e1bfc66c976df9fc11dd62616d5a
+location          query RVA  begin RVA   end RVA  unwind RVA
+bound bytes.hex   001c9c00   001c9c00  001c9ce6  005888f0
+wrapper call      001c9c6d   001c9c00  001c9ce6  005888f0
+_Py_strhex        0012f6ac   0012f6ac  0012f6c8  00577b54
+call target       0012f6c8   0012f6c8  0012fa2c  00577b5c
+sign test         0012f89c   0012f6c8  0012fa2c  00577b5c
+forward load      0012f97d   0012f6c8  0012fa2c  00577b5c

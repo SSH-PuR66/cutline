@@ -2,6 +2,10 @@
 
 **Created and maintained by [Sergio Rodriguez (SSH-PuR66)](https://github.com/SSH-PuR66).**
 
+**[Why CPython writes hex backwards](labs/cpython-hex/README.md)**
+
+Follow five instruction bytes from the Windows release of Python 3.14.5 into the formatter behind `bytes.hex`. The sign of the grouping width changes which end of the output buffer gets written first. [Read the illustrated study](https://sergrdz.pages.dev/labs/binary-boundary/cpython-hex/).
+
 [Watch the overflow mechanism in Attack Atlas](https://sergrdz.pages.dev/labs/attack-atlas/#faultline) · [Read the C fixture](labs/binary-boundary/fixture.c) · [Inspect native results](labs/binary-boundary/native-tests.json)
 
 [![Faultline: a segmented computer worm of smoked glass memory blocks carries a crimson signal along its spine.](assets/faultline-worm.png)](https://sergrdz.pages.dev/labs/binary-boundary/)

@@ -1,0 +1,121 @@
+# python314.dll | AMD64 | Intel syntax | selected windows
+# Left column is an RVA. Branch operands use the preferred image base 0x180000000.
+# Headings describe the recovered behavior. Raw instruction bytes come from .text.
+
+[Argument setup and call in the bound bytes.hex method]
+001c9c5b  49 8b 56 10                       mov rdx, qword ptr [r14 + 0x10]
+001c9c5f  49 8d 4e 20                       lea rcx, [r14 + 0x20]
+001c9c63  44 8b cf                          mov r9d, edi
+001c9c66  89 5c 24 20                       mov dword ptr [rsp + 0x20], ebx
+001c9c6a  4c 8b c5                          mov r8, rbp
+001c9c6d  e8 56 5a f6 ff                    call 0x18012f6c8
+
+[Exported _Py_strhex wrapper]
+0012f6ac  48 83 ec 38                       sub rsp, 0x38
+0012f6b0  45 33 c9                          xor r9d, r9d
+0012f6b3  c7 44 24 20 00 00 00 00           mov dword ptr [rsp + 0x20], 0x0
+0012f6bb  45 33 c0                          xor r8d, r8d
+0012f6be  e8 05 00 00 00                    call 0x18012f6c8
+0012f6c3  48 83 c4 38                       add rsp, 0x38
+0012f6c7  c3                                ret
+
+[Exported _Py_strhex_bytes_with_sep wrapper]
+0030a8c4  48 83 ec 38                       sub rsp, 0x38
+0030a8c8  c7 44 24 20 01 00 00 00           mov dword ptr [rsp + 0x20], 0x1
+0030a8d0  e8 f3 4d e2 ff                    call 0x18012f6c8
+0030a8d5  48 83 c4 38                       add rsp, 0x38
+0030a8d9  c3                                ret
+
+[Magnitude of the signed width]
+0012f701  44 8b c5                          mov r8d, ebp
+0012f704  48 8b c3                          mov rax, rbx
+0012f707  41 f7 d8                          neg r8d
+0012f70a  44 0f 48 c5                       cmovs r8d, ebp
+0012f70e  85 ed                             test ebp, ebp
+0012f710  0f 85 5d 01 00 00                 jne 0x18012f873
+
+[Result length and effective group widths]
+0012f72c  4c 8d 3c 70                       lea r15, [rax + 2*rsi]
+0012f730  41 8b c0                          mov eax, r8d
+0012f733  48 3b c6                          cmp rax, rsi
+0012f736  45 1b f6                          sbb r14d, r14d
+0012f739  44 23 f5                          and r14d, ebp
+0012f73c  48 3b c6                          cmp rax, rsi
+0012f73f  45 1b ed                          sbb r13d, r13d
+0012f742  45 23 e8                          and r13d, r8d
+
+[Separator count before allocation]
+0012f873  48 85 f6                          test rsi, rsi
+0012f876  0f 8e 9a fe ff ff                 jle 0x18012f716
+0012f87c  48 8d 46 ff                       lea rax, [rsi - 0x1]
+0012f880  41 8b c8                          mov ecx, r8d
+0012f883  48 99                             cqo
+0012f885  48 f7 f9                          idiv rcx
+0012f888  e9 89 fe ff ff                    jmp 0x18012f716
+
+[Grouped or plain hex]
+0012f786  45 85 f6                          test r14d, r14d
+0012f789  0f 85 fe 00 00 00                 jne 0x18012f88d
+0012f78f  48 85 f6                          test rsi, rsi
+0012f792  7e 3a                             jle 0x18012f7ce
+
+[Chunk count and signed direction test]
+0012f88d  48 8d 7e ff                       lea rdi, [rsi - 0x1]
+0012f891  41 8b cd                          mov ecx, r13d
+0012f894  48 8b c7                          mov rax, rdi
+0012f897  48 99                             cqo
+0012f899  48 f7 f9                          idiv rcx
+0012f89c  45 85 f6                          test r14d, r14d
+0012f89f  4c 8b 74 24 50                    mov r14, qword ptr [rsp + 0x50]
+0012f8a4  4c 8b d0                          mov r10, rax
+0012f8a7  0f 88 bd 00 00 00                 js 0x18012f96a
+0012f8ad  4d 8d 4f ff                       lea r9, [r15 - 0x1]
+
+[Positive width, backward input and output]
+0012f8be  41 0f b6 14 3e                    movzx edx, byte ptr [r14 + rdi]
+0012f8c3  48 ff cf                          dec rdi
+0012f8c6  48 8b 05 93 6c 4b 00              mov rax, qword ptr [rip + 0x4b6c93]
+0012f8cd  8b ca                             mov ecx, edx
+0012f8cf  83 e1 0f                          and ecx, 0xf
+0012f8d2  48 c1 ea 04                       shr rdx, 0x4
+0012f8d6  8a 0c 01                          mov cl, byte ptr [rcx + rax]
+0012f8d9  43 88 0c 01                       mov byte ptr [r9 + r8], cl
+0012f8dd  48 8b 05 7c 6c 4b 00              mov rax, qword ptr [rip + 0x4b6c7c]
+0012f8e4  8a 0c 02                          mov cl, byte ptr [rdx + rax]
+0012f8e7  43 88 4c 01 ff                    mov byte ptr [r9 + r8 - 0x1], cl
+0012f8ec  49 83 e9 02                       sub r9, 0x2
+0012f8f0  48 83 ee 01                       sub rsi, 0x1
+0012f8f4  75 c8                             jne 0x18012f8be
+0012f8f6  41 8b cd                          mov ecx, r13d
+0012f8f9  47 88 24 01                       mov byte ptr [r9 + r8], r12b
+0012f8fd  49 ff c9                          dec r9
+0012f900  49 83 ea 01                       sub r10, 0x1
+0012f904  75 b0                             jne 0x18012f8b6
+
+[Negative width, forward input and output]
+0012f96a  4c 8b cb                          mov r9, rbx
+0012f96d  48 8b fb                          mov rdi, rbx
+0012f970  48 85 c0                          test rax, rax
+0012f973  7e 50                             jle 0x18012f9c5
+0012f975  45 85 ed                          test r13d, r13d
+0012f978  74 3e                             je 0x18012f9b8
+0012f97a  48 8b e9                          mov rbp, rcx
+0012f97d  41 0f b6 14 3e                    movzx edx, byte ptr [r14 + rdi]
+0012f982  48 ff c7                          inc rdi
+0012f985  48 8b 05 d4 6b 4b 00              mov rax, qword ptr [rip + 0x4b6bd4]
+0012f98c  8b ca                             mov ecx, edx
+0012f98e  48 c1 e9 04                       shr rcx, 0x4
+0012f992  83 e2 0f                          and edx, 0xf
+0012f995  8a 0c 01                          mov cl, byte ptr [rcx + rax]
+0012f998  43 88 0c 01                       mov byte ptr [r9 + r8], cl
+0012f99c  48 8b 05 bd 6b 4b 00              mov rax, qword ptr [rip + 0x4b6bbd]
+0012f9a3  8a 0c 02                          mov cl, byte ptr [rdx + rax]
+0012f9a6  43 88 4c 01 01                    mov byte ptr [r9 + r8 + 0x1], cl
+0012f9ab  49 83 c1 02                       add r9, 0x2
+0012f9af  48 83 ed 01                       sub rbp, 0x1
+0012f9b3  75 c8                             jne 0x18012f97d
+0012f9b5  41 8b cd                          mov ecx, r13d
+0012f9b8  47 88 24 01                       mov byte ptr [r9 + r8], r12b
+0012f9bc  49 ff c1                          inc r9
+0012f9bf  49 83 ea 01                       sub r10, 0x1
+0012f9c3  75 b0                             jne 0x18012f975

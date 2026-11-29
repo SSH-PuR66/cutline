@@ -1,0 +1,101 @@
+{
+  "url": "https://www.python.org/ftp/python/3.14.5/python-3.14.5-embed-amd64.zip",
+  "archive_bytes": 12048447,
+  "archive_sha256": "ba6bd811c4eedb19195cf275770ef127e893d63701e24152606e2cb76f6d876a",
+  "pe": {
+    "file": "python314.dll",
+    "bytes": 6776544,
+    "sha256": "18310593c50ad109fc5c95db1fd5c92ecec9e1bfc66c976df9fc11dd62616d5a",
+    "machine": "AMD64",
+    "format": "PE32+",
+    "preferred_base": "0x180000000",
+    "coff_timestamp": "0x6a006259",
+    "text_rva": "0x1000"
+  },
+  "call": {
+    "rva": "0x1c9c6d",
+    "bytes": "e8 56 5a f6 ff",
+    "rel32": -632234,
+    "target_rva": "0x12f6c8"
+  },
+  "runtime": {
+    "version": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "bytes_hex_wrapper_rva": "0x1c9c00",
+    "separator": ":",
+    "observations": [
+      {
+        "input_hex": "e8565af6",
+        "width": 2,
+        "output": "e856:5af6"
+      },
+      {
+        "input_hex": "e8565af6ff",
+        "width": 2,
+        "output": "e8:565a:f6ff"
+      },
+      {
+        "input_hex": "e8565af6ff",
+        "width": -2,
+        "output": "e856:5af6:ff"
+      },
+      {
+        "input_hex": "0102030405060708",
+        "width": 3,
+        "output": "0102:030405:060708"
+      },
+      {
+        "input_hex": "0102030405060708",
+        "width": -3,
+        "output": "010203:040506:0708"
+      },
+      {
+        "input_hex": "0102030405060708",
+        "width": 0,
+        "output": "0102030405060708"
+      },
+      {
+        "input_hex": "0102030405060708",
+        "width": 8,
+        "output": "0102030405060708"
+      },
+      {
+        "input_hex": "0102030405060708",
+        "width": -9,
+        "output": "0102030405060708"
+      },
+      {
+        "input_hex": "0102030405060708",
+        "width": -2147483648,
+        "output": "0102030405060708"
+      },
+      {
+        "input_hex": "010203040506",
+        "width": 3,
+        "output": "010203:040506"
+      },
+      {
+        "input_hex": "010203040506",
+        "width": -3,
+        "output": "010203:040506"
+      },
+      {
+        "input_hex": "",
+        "width": 3,
+        "output": ""
+      }
+    ],
+    "oracle": {
+      "lengths_inclusive": [
+        0,
+        32
+      ],
+      "widths_inclusive": [
+        -35,
+        35
+      ],
+      "input_byte_at_i": "(0xa7 + 0x3d * i) % 256",
+      "comparisons": 2343,
+      "mismatches": 0
+    }
+  }
+}
