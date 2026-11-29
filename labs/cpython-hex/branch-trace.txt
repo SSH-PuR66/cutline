@@ -1,0 +1,65 @@
+CPython 3.14.5: which bytes.hex loop ran?
+
+Two fresh Python processes formatted the same five bytes, once with a group of
+2 and once with a group of -2. LLDB stopped at a different input-byte load in
+each run and continued to the printed result.
+
+Target: Windows x64 CPython 3.14.5, python314.dll
+SHA-256: 18310593c50ad109fc5c95db1fd5c92ecec9e1bfc66c976df9fc11dd62616d5a
+Debugger: LLDB 22.1.8, Windows ARM64 host running the x64 target
+Sites: DLL RVA 0x12f8be and 0x12f97d
+
+Input
+
+Save these lines as formatter_case.py:
+
+    from sys import argv
+
+    value = bytes.fromhex("e8565af6ff")
+    group = int(argv[1])
+    print("input", value.hex(), "group", group, "formatted", value.hex(":", group), flush=True)
+
+Repeat the observation
+
+Start LLDB from the directory containing formatter_case.py. Replace
+C:/Python314/python.exe with the matching x64 interpreter on your machine.
+Use the same two breakpoints in each fresh debugger session:
+
+    target create C:/Python314/python.exe
+    breakpoint set -s python314.dll -n _Py_strhex -R 530 -G true -C "frame info"
+    breakpoint set -s python314.dll -n _Py_strhex -R 721 -G true -C "frame info"
+
+In the first session:
+
+    process launch -- -I -S formatter_case.py 2
+    breakpoint list
+
+In the second session:
+
+    process launch -- -I -S formatter_case.py -2
+    breakpoint list
+
+The decimal offsets use the exported _Py_strhex address as a landmark.
+The two instructions belong to the adjacent private formatter, identified
+from the DLL's unwind entries. Each breakpoint prints the frame before LLDB
+automatically resumes. ASLR can change the absolute addresses on another run.
+
+Captured output (excerpts; command echoes and unused frames omitted)
+
+group 2
+    frame #0: 0x00007ffe12f3f8be python314.dll`_Py_strhex + 530
+    (lldb) input e8565af6ff group 2 formatted e8:565a:f6ff
+    Process 26636 exited with status = 0 (0x00000000)
+    1.1: where = python314.dll`_Py_strhex + 530, address = 0x00007ffe12f3f8be, resolved, hit count = 1
+    2.1: where = python314.dll`_Py_strhex + 721, address = 0x00007ffe12f3f97d, resolved, hit count = 0
+
+group -2
+    frame #0: 0x00007ffe12f3f97d python314.dll`_Py_strhex + 721
+    (lldb) input e8565af6ff group -2 formatted e856:5af6:ff
+    Process 30620 exited with status = 0 (0x00000000)
+    1.1: where = python314.dll`_Py_strhex + 530, address = 0x00007ffe12f3f8be, resolved, hit count = 0
+    2.1: where = python314.dll`_Py_strhex + 721, address = 0x00007ffe12f3f97d, resolved, hit count = 1
+
+The frame addresses identify the branch visited for each input. LLDB's
+reported hit counts establish that distinction in these runs. The index
+direction comes from the decrement or increment in the adjacent disassembly.

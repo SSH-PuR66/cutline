@@ -37,6 +37,8 @@ At RVA `0x12f89c`, `test r14d,r14d` sets the sign flag from the grouping width. 
 
 Take the last byte, `ff`. Both digits are identical, so that byte alone conceals the order of the stores. The preceding byte, `f6`, exposes it. In the positive-width loop the character `6` goes into the higher-addressed slot first. The subsequent store puts `f` one character to its left. Reading the finished string in ascending address order still gives `f6`. In the negative-width loop the earlier store writes the high digit and the cursor advances. The sign controls where grouping starts, while the two stores in each loop preserve the spelling of every byte. [Tagged formatter source](https://github.com/python/cpython/blob/v3.14.5/Python/pystrhex.c#L75-L125)
 
+LLDB connected the listings to execution. With breakpoints on the input load in each loop, the positive-width call reached RVA `0x12f8be` and the negative-width call reached RVA `0x12f97d`. Each run hit only its predicted site. The breakpoints locate the path taken. The two store destinations and cursor updates above come from the disassembly of that path. [Debugger transcript](branch-trace.txt)
+
 ## A test that can hide the difference
 
 With six bytes and groups of three, either direction puts the colon after the third byte. A debugger session that compares only these two returned strings loses the distinction. Extend the input by two bytes and the leftover group makes the direction visible.
