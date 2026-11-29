@@ -30,3 +30,17 @@ Value      5/14/2025 12:59 PM
 Explorer shows the short display name and a rounded size. The extension
 comes from Figure 9. The modification time does not date this copy.
 The acquired destination's hash and creation time are unknown.
+
+Cross-check with the exact DLL's Triage static report
+https://tria.ge/260702-lkvvhsft9x/static1
+Its kernel32 import list includes GetModuleFileNameW and CopyFileW.
+The import names supply neither the address nor the encoding of the branch
+that uses the MediumInstStart.exe destination.
+
+Campaign I image comparison
+Figure 2:  Project Proposal   Application   1,538 KB
+Figure 10: MediumInstStart    Application      72 KB
+Triage records fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025
+at 1,574,184 bytes. The two pictured sizes rule out byte identity
+between the pictured files. The Figure 10 destination digest is unknown.
+For separate captures with measured matching digests, see report-check.txt.

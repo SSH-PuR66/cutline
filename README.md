@@ -2,9 +2,9 @@
 
 **Created and maintained by [Sergio Rodriguez (SSH-PuR66)](https://github.com/SSH-PuR66).**
 
-**[How SHARDLOADER writes MediumInstStart.exe](labs/shardloader-disk/README.md)**
+**[SHARDLOADER’s 72 KB MediumInstStart.exe](labs/shardloader-disk/README.md)**
 
-Follow the source buffer in a decompiled copy call to the 72 KB application Acronis found under `C:\ProgramData\IDM\logs`. The evidence includes the reported input hashes, the Explorer record, and a Windows file-collision test. [Read the case](https://sergrdz.pages.dev/labs/binary-boundary/shardloader-disk/).
+Acronis pictured the host at 1,538 KB and the destination at 72 KB. Two related captures give both paths the same SHA-256. The case identifies which results belong to which DLL. [Read the case](https://sergrdz.pages.dev/labs/binary-boundary/shardloader-disk/).
 
 **[Why SHARDLOADER checks a Windows event](labs/shardloader-event/README.md)**
 

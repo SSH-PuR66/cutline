@@ -1,0 +1,14 @@
+https://tria.ge/250906-s1bvxaytbw/static1
+  Input host: 1,574,184 bytes, rounded up to 1,538 KiB. SHA-256 fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025
+  Figure 10 reads 72 KB. Maximum at that rounded size: 73,728 bytes.
+https://tria.ge/250906-s1bvxaytbw/behavioral3 (Windows 10, Myanmar)
+  C:\ProgramData\IDM\logs\MediumInstStart.exe matches input SHA-256 fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025
+  C:\ProgramData\IDM\logs\SolidPDFCreator.dll SHA-256 564a03763879aaed4da8a8c1d6067f4112d8e13bb46c2f80e0fcb9ffdd40384c
+https://tria.ge/250906-s1bvxaytbw/behavioral4 (Windows 11, Myanmar)
+  C:\ProgramData\IDM\logs\MediumInstStart.exe matches input SHA-256 fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025
+  C:\ProgramData\IDM\logs\SolidPDFCreator.dll SHA-256 564a03763879aaed4da8a8c1d6067f4112d8e13bb46c2f80e0fcb9ffdd40384c
+https://tria.ge/260702-lkvvhsft9x/static1
+  Campaign I DLL: 181,760 bytes. SHA-256 ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a
+  Imports KERNEL32!GetModuleFileNameW
+  Imports KERNEL32!CopyFileW
+Campaign I: these reports supply no captured destination digest.

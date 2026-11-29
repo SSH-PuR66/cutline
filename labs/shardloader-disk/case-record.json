@@ -35,7 +35,16 @@
   },
   "comparison": {
     "candidate_sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025",
-    "applies_to": "Campaign I proposal executable in Acronis indicators, published as Hydropower Cooperation Project Proposal.exe. Compare against an independently acquired destination."
+    "applies_to": "Acronis Campaign I host executable. Triage independently identifies its byte count by this hash.",
+    "host_size_bytes": 1574184,
+    "host_figure": "Figure 2",
+    "host_display_name": "Project Proposal",
+    "host_size_displayed": "1,538 KB",
+    "destination_figure": "Figure 10",
+    "destination_size_displayed": "72 KB",
+    "pictured_files_same_contents": false,
+    "campaign_i_same_execution_hash_comparison": null,
+    "interpretation": "The two pictured files differ in size. Neither screenshot provides a same-execution destination digest or establishes which run produced Figure 10."
   },
   "sources": {
     "acronis": "https://www.acronis.com/en/tru/posts/mustang-panda-targets-indias-government-and-energy-sectors/",
@@ -53,6 +62,48 @@
     },
     "ibm": "https://www.ibm.com/think/x-force/trapping-a-mustang-panda",
     "get_module_file_name_w": "https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamew",
-    "copy_file_w": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfilew"
+    "copy_file_w": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfilew",
+    "figure2": {
+      "url": "https://staticfiles.acronis.com/images/content@2x/84b8dcaa0ce1b0b245c7b4a19d2ed255.png",
+      "sha256": "d608d91c097fe145c33cec28b2a841bcbd80f6154621556b66bf324153c956c9"
+    },
+    "dll_static_report": "https://tria.ge/260702-lkvvhsft9x/static1",
+    "host_static_report": "https://tria.ge/250906-sx9mrshm9w/static1",
+    "hydropower_url_task": "https://any.run/report/3d4d3df7e90b4f818d8da82d8e5547486260906f1842c183a8af9b9c17f9071b/2ba1b201-4e4b-4156-bee9-1665bf859e70"
+  },
+  "copy_site": {
+    "image_sha256": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a",
+    "import_library": "kernel32",
+    "imported_names": [
+      "GetModuleFileNameW",
+      "CopyFileW"
+    ],
+    "destination_argument_source": "Acronis Figure 9 (decompiler)",
+    "instruction_va": null,
+    "instruction_bytes": null,
+    "copy_return_value": null,
+    "remark": "The Triage PE import record contains the function names. The address in the instruction object belongs to a different, upstream call."
+  },
+  "related_captures": {
+    "campaign": "Myanmar, September 2025",
+    "input_display_name_shortened": "Call Notes.exe",
+    "loader_sha256": "564a03763879aaed4da8a8c1d6067f4112d8e13bb46c2f80e0fcb9ffdd40384c",
+    "reports": [
+      {
+        "platform": "Windows 10",
+        "report": "https://tria.ge/250906-s1bvxaytbw/behavioral3",
+        "input_sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025",
+        "captured_destination": "C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe",
+        "captured_destination_sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025"
+      },
+      {
+        "platform": "Windows 11",
+        "report": "https://tria.ge/250906-s1bvxaytbw/behavioral4",
+        "input_sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025",
+        "captured_destination": "C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe",
+        "captured_destination_sha256": "fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025"
+      }
+    ],
+    "basis": "Each behavioral report identifies the executed host under General and the full destination path and digest under Downloads."
   }
 }

@@ -1,4 +1,4 @@
-"""Check the three original figure hashes and the one visible x86 relative call."""
+"""Check the original figure hashes and the one visible x86 relative call."""
 import argparse
 import hashlib
 import json
@@ -9,11 +9,11 @@ import urllib.request
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--from-directory", type=Path,
-                        help="Read previously saved figure-8.png, figure-9.png and figure-10.png.")
+                        help="Read previously saved figure-2.png, figure-8.png, figure-9.png and figure-10.png.")
     args = parser.parse_args()
     case = Path(__file__).resolve().parent
     evidence = json.loads((case / "case-record.json").read_text(encoding="utf-8"))
-    for index in (8, 9, 10):
+    for index in (2, 8, 9, 10):
         figure = evidence["sources"][f"figure{index}"]
         if args.from_directory:
             png = (args.from_directory / f"figure-{index}.png").read_bytes()
