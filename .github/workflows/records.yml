@@ -22,6 +22,7 @@ jobs:
           package-manager-cache: false
       - run: python -B -m unittest -v test_verify_records
       - run: python -B verify_records.py
+      - run: python -B -m unittest discover -s labs/shardloader-disk -p 'test_writer_records.py' -v
       - run: node --test labs/binary-boundary/test-evidence-model.mjs
       - run: python -B -m unittest discover -s carryglass -p 'test_*.py' -v
       - run: python -B -m unittest discover -s parserglass -p 'test_*.py' -v

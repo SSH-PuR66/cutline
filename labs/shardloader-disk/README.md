@@ -42,7 +42,8 @@ Two September 2025 Myanmar runs do record a match. In both, Triage lists the exe
 
 ## Check the evidence
 
-- `python verify_writer_records.py` checks the preserved per-sandbox rows. [Recorded checks](writer-record-check.txt)
+- `python verify_writer_records.py` checks the preserved per-sandbox rows. For each reported writer PID, it compares the full image path in the dropped-file event with the leading executable in the process tree and checks that the process lists the full destination among its writes. Three records support that join. The fourth, from C2AE, has no writer PID. [Recorded checks](writer-record-check.txt)
+- `python -m unittest -v test_writer_records` exercises the join offline. One control keeps the PID, destination and executable basename but moves the writer to a different directory. The verifier rejects that attribution. [Regression tests](test_writer_records.py)
 - `python verify_otx_capture.py` extracts the destination, digest, length and version fields from the public OTX analysis. [Stored output](otx-destination.json)
 
 - `python verify_copy_site.py` checks the recorded instruction bytes and operands. [Verification code](verify_copy_site.py) · [Recorded full-specimen check](copy-site-check.txt)
