@@ -38,6 +38,29 @@ def utc(timestamp):
     return datetime.fromtimestamp(timestamp, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def same_writer_image(reported_image, tree_command):
+    """Compare an image field with the leading executable in a process-tree entry."""
+    if not isinstance(reported_image, str) or not isinstance(tree_command, str):
+        return False
+    image = reported_image.strip()
+    if image.startswith('"') and image.endswith('"'):
+        image = image[1:-1]
+    expected = PureWindowsPath(image)
+    if '"' in image or not expected.is_absolute():
+        return False
+
+    command = tree_command.strip()
+    if command.startswith('"'):
+        executable, close, tail = command[1:].partition('"')
+        if not close or (tail and not tail[0].isspace()):
+            return False
+    else:
+        # A path containing spaces needs quotes to establish where arguments start.
+        words = command.split(maxsplit=1)
+        executable = words[0] if words else ""
+    return PureWindowsPath(executable) == expected
+
+
 def select_reports(folder):
     """Project public file_behaviour and dropped_files collections onto this filename."""
     selected = []
@@ -89,16 +112,22 @@ def verify(rows):
         kind, vendor = row["input"], row["sandbox_name"]
         require(row["input_sha256"] == {"archive": ARCHIVE, "dll": DLL}[kind], "Input identity differs.")
         require(row["analysis_id"] == row["input_sha256"] + "_" + vendor, "Sandbox report identity differs.")
+        actor = row["process_tree_writer"]
         if not row["drop"]:
+            require(actor is None, "Writer recorded without a destination row.")
             continue
         drop, file = row["drop"], row["dropped_file_object"]
         require(drop["sha256"] == file["sha256"], "Dropped file and metadata IDs differ.")
         key = (kind, vendor)
         seen[key] = (drop.get("process_id"), drop["sha256"], file["size_bytes"])
         if drop.get("process_id"):
-            actor = row["process_tree_writer"]
-            require(actor["process_id"] == drop["process_id"] and actor["files_written_path"] == PATH,
-                    "Process record lacks the full destination.")
+            require(isinstance(actor, dict) and actor.get("process_id") == drop["process_id"]
+                    and actor.get("files_written_path") == PATH,
+                    "Process record lacks the matching PID or full destination.")
+            require(same_writer_image(drop.get("process_name"), actor.get("name")),
+                    "Process-tree image differs from the dropped-file writer.")
+        else:
+            require(actor is None, "Writer recorded without a dropped-file PID.")
         if vendor == "Zenbox":
             require(drop["path"] == PATH, "Expected the full destination in the Zenbox drop.")
         if key == ("archive", "Zenbox"):
