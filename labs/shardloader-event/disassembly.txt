@@ -1,0 +1,11 @@
+6f101495  68 48 07 12 6f     push  0x6f120748
+6f10149a  6a 00              push  0x0
+6f10149c  6a 00              push  0x0
+6f10149e  6a 00              push  0x0
+6f1014a0  ff 15 28 b0 11 6f  call  dword ptr [0x6f11b028]
+6f1014a6  8b f0              mov   esi, eax
+6f1014a8  ff 15 30 b0 11 6f  call  dword ptr [0x6f11b030]
+6f1014ae  3d b7 00 00 00     cmp   eax, 0xb7
+6f1014b3  74 1b              je    0x6f1014d0
+6f1014b5  85 f6              test  esi, esi
+6f1014b7  74 17              je    0x6f1014d0

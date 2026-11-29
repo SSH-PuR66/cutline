@@ -1,0 +1,33 @@
+{
+  "family": "SHARDLOADER",
+  "variant": "v1.0",
+  "reported_sample": {
+    "name": "SolidPDFCreator.dll",
+    "architecture": "x86",
+    "sha256": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a",
+    "hash_source": "Acronis Threat Research Unit, indicators table, Campaign I. The hash identifies the DLL in the report."
+  },
+  "source": {
+    "publisher": "Acronis Threat Research Unit",
+    "date_as_displayed": "28 June 2026",
+    "report": "https://www.acronis.com/en/tru/posts/mustang-panda-targets-indias-government-and-energy-sectors/",
+    "figure7": "https://staticfiles.acronis.com/images/content/e172019c0af62985be9aa1c0d981147b.png",
+    "figure8": "https://staticfiles.acronis.com/images/content/c25696257baf648ffd34ccbc8613750f.png",
+    "figure8_sha256": "b7c6379269d08b56c0e6e7eca8d648885c120b3b3ca44e23b7ea9bec99bbe9f9",
+    "figure8_high_resolution": "https://staticfiles.acronis.com/images/content@2x/c25696257baf648ffd34ccbc8613750f.png",
+    "figure8_high_resolution_sha256": "dfab82039e8e3499950c7c4322cd58ee12dd6fda9e37add4b16a4774f1131209"
+  },
+  "capture": {
+    "address_kind": "virtual addresses in the publisher's debugger session",
+    "start_va": "0x6f101495",
+    "end_va_exclusive": "0x6f1014b9",
+    "instruction_bytes": "68 48 07 12 6f 6a 00 6a 00 6a 00 ff 15 28 b0 11 6f 8b f0 ff 15 30 b0 11 6f 3d b7 00 00 00 74 1b 85 f6 74 17",
+    "observed_object_name": "\\Sessions\\1\\BaseNamedObjects\\uydgcfteionxcfd",
+    "observed_object_type": "Event",
+    "figure_annotations": {
+      "0x6f120748": "UTF-16 name uydgcfteionxcfd",
+      "0x6f11b028": "import slot for CreateEventW",
+      "0x6f11b030": "import slot for GetLastError"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+First open                       handle=valid  last_error=0
+Open while first handle exists   handle=valid  last_error=183
+Open after both handles closed   handle=valid  last_error=0
