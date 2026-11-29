@@ -22,6 +22,8 @@ Previously published as Cutline. Repository URLs and fixture paths remain stable
 
 **New native experiment: [Carryglass](carryglass/README.md)** — three seeded streams, boundary and metamorphic checks, bounded counterexample reduction, strict replay validation, and a recorded evidence browser. [Open the instrument](carryglass/index.html) · [Inspect the run](carryglass/evidence/report.json).
 
+**[Native caller study](labs/return-width/README.md):** Two separately compiled consumers of the same decoder return -1 or 4,294,967,295 on 254 of 256 inputs. Inspect the caller instructions and reproduce every value across the O0 and O2 decoder builds. [Recorded results](labs/return-width/report.json).
+
 **Recorded structure desk:** compare O0/O2 instruction, block and edge counts against their binary identities; select a basic block to isolate its actual assembly addresses. Keyboard navigation and opt-in edge illustrations use the same recorded graph. [Open the desk](https://sergrdz.pages.dev/labs/binary-boundary/) · [Verification record](labs/binary-boundary/structure-browser-check.json).
 
 **[Parserglass](parserglass/README.md):** ten bounded synthetic ELF specimens compare a strict section-completeness policy with a pinned pyelftools parser. Original corpus, observer and recorded outcomes; upstream authorship stays with its contributors.
