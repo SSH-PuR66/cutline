@@ -1,12 +1,23 @@
-# SHARDLOADER’s 72 KB MediumInstStart.exe
+# Inside SHARDLOADER’s CopyFileW call
 
-The two Explorer screenshots in Acronis’s Campaign I investigation show different file sizes. Figure 2 lists the application `Project Proposal` at **1,538 KB**. Figure 10 lists `MediumInstStart` at **72 KB**. A successful `CopyFileW` would preserve the source file’s contents. Those two pictured files cannot be byte-for-byte copies of one another. [Figure 2, host](https://staticfiles.acronis.com/images/content@2x/84b8dcaa0ce1b0b245c7b4a19d2ed255.png) · [Figure 10, destination](https://staticfiles.acronis.com/images/content@2x/d733feccdb9fca88e72c881fc49f35e0.png)
+The Campaign I `SolidPDFCreator.dll` (SHA-256 `ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a`) calls the same imported function twice, sixteen bytes apart. The second instruction, `ff d6` at RVA **0x1282** (file offset **0x682**), calls `esi`. The path pushed just before it tells the two copies apart.
 
-## What the DLL asks Windows to copy
+![The three operands supplied to the second CopyFileW call](copy-flow.png)
 
-The Campaign I `SolidPDFCreator.dll` has SHA-256 `ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a`. Its Triage PE record lists both `GetModuleFileNameW` and `CopyFileW` under kernel32. In Acronis Figure 9, the first call puts the current process executable’s path in `Filename`. The decompiler shows the second call using that buffer as its source and `C:\ProgramData\IDM\logs\MediumInstStart.exe` as its destination. Its final argument is one, so an existing file at that path makes the copy fail. [Triage static report](https://tria.ge/260702-lkvvhsft9x/static1) · [Acronis Figure 9](https://staticfiles.acronis.com/images/content@2x/4574bb0bada8a9af698d30ec4dc939a2.png) · [Windows copy contract](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfilew)
+## The sixteen bytes that set up and make the call
 
-Figure 8 shows process VA `0x6f1014b9` and bytes `e8 32 fc ff ff`. They decode to an internal call to `0x6f1010f0`. Figure 9 shows decompiled C. The public records examined leave the address, bytes and return value of the destination-specific `CopyFileW` call unknown. [Figure 8](https://staticfiles.acronis.com/images/content/c25696257baf648ffd34ccbc8613750f.png) · [Instruction transcript](call-trace.txt)
+```text
+RVA    File bytes         Instruction
+1274   6a 01              push 1
+1276   68 18 06 02 10     push 0x10020618
+127b   8d 85 88 fb ff ff  lea eax, [ebp - 0x478]
+1281   50                 push eax
+1282   ff d6              call esi
+```
+
+The load at RVA `0x125f` reads ESI from the import address table at preferred VA `0x1001b03c`. The PE names this entry `KERNEL32.dll!CopyFileW`. Read the pushes right to left in API argument order. The first argument points to the stack buffer filled by `GetModuleFileNameW(NULL, …)`. The second points to the 88-byte, NUL-terminated UTF-16LE string `C:\ProgramData\IDM\logs\MediumInstStart.exe`. The last is 1, which makes an existing destination a failure. At `0x1284` the caller immediately overwrites the return register EAX. [Instruction transcript](call-trace.txt) · [File offsets, imports and independent disassembly](copy-site.json) · [Printable figures](copy-figures.pdf)
+
+The single specimen was hashed before parsing. The observed byte count was 181,760; its SHA-256 also matches the independent Triage report. Capstone 5.0.7 and LLVM 22.1.8 agreed on the instruction slices. The preferred image base is `0x10000000`. Add it to an RVA to recover the preferred VA. [Triage identity](https://tria.ge/260702-lkvvhsft9x/static1) · [Collection provenance](https://bazaar.abuse.ch/faq/) · [Acronis decompiler capture](https://staticfiles.acronis.com/images/content@2x/4574bb0bada8a9af698d30ec4dc939a2.png)
 
 ## Which hash comparison holds?
 
@@ -15,6 +26,9 @@ Acronis gives `fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025`
 Two September 2025 Myanmar runs do record a match. In both, Triage lists the executed `Call Notes… .exe` under **General** and the full `MediumInstStart.exe` path under **Downloads** with the same host SHA-256 above. Both also list a different `SolidPDFCreator.dll`, SHA-256 `564a03763879aaed4da8a8c1d6067f4112d8e13bb46c2f80e0fcb9ffdd40384c`. These records show the same host bytes at that destination in those two runs. [Windows 10 capture](https://tria.ge/250906-s1bvxaytbw/behavioral3) · [Windows 11 capture](https://tria.ge/250906-s1bvxaytbw/behavioral4)
 
 ## Check the evidence
+
+- `python verify_copy_site.py` checks the recorded instruction bytes and operands. [Verification code](verify_copy_site.py) · [Recorded full-specimen check](copy-site-check.txt)
+- `python plot_copy.py` regenerates the diagrams and print PDF with Matplotlib. [Figure source](plot_copy.py)
 
 - `python verify_reports.py` checks the public sandbox records and prints the hash pairs, lengths and import evidence. [Recorded check](report-check.txt)
 - `python verify_evidence.py` hashes four original figure images and decodes the upstream relative call. [Machine-readable record](case-record.json)

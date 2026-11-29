@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "sample": {
+    "sha256": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a",
+    "sha1": "747fa43be6508a256ad19b9cdc78215ffb5e355f",
+    "md5": "028c8658580e8f41da4202a141527f2f",
+    "bytes": 181760,
+    "machine": "i386 (0x014c)",
+    "format": "PE32 DLL",
+    "preferred_image_base": "0x10000000"
+  },
+  "provenance": {
+    "collection": "abuse.ch MalwareBazaar community archive dated 2026-07-02",
+    "collection_information": "https://bazaar.abuse.ch/faq/",
+    "independent_identity": "https://tria.ge/260702-lkvvhsft9x/static1",
+    "handling": "Hashed the single selected member in memory before PE parsing. Static analysis only. No specimen execution or on-disk sample."
+  },
+  "decoders": {
+    "capstone": "5.0.7",
+    "pefile": "2024.8.26",
+    "llvm_objdump": "LLVM version 22.1.8",
+    "cross_check": "Captured bytes at each reported raw file offset matched both decoder outputs. Both decoders start at the routine boundary RVA 0x10f0."
+  },
+  "imports": {
+    "GetModuleFileNameW": {
+      "module": "KERNEL32.dll",
+      "iat_slot": {
+        "va": "0x1001b018",
+        "rva": "0x1b018",
+        "file_offset": "0x1a018"
+      },
+      "hint_name": {
+        "va": "0x10029dee",
+        "rva": "0x29dee",
+        "file_offset": "0x28dee"
+      },
+      "iat_initial_u32": "0x29dee"
+    },
+    "CopyFileW": {
+      "module": "KERNEL32.dll",
+      "iat_slot": {
+        "va": "0x1001b03c",
+        "rva": "0x1b03c",
+        "file_offset": "0x1a03c"
+      },
+      "hint_name": {
+        "va": "0x10029e84",
+        "rva": "0x29e84",
+        "file_offset": "0x28e84"
+      },
+      "iat_initial_u32": "0x29e84"
+    }
+  },
+  "destination": {
+    "text": "C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe",
+    "encoding": "UTF-16LE, NUL terminated",
+    "va": "0x10020618",
+    "rva": "0x20618",
+    "file_offset": "0x1f618",
+    "bytes_including_terminator": 88,
+    "references_to_address_in_text": 1
+  },
+  "source_buffer": "[ebp-0x478]",
+  "source_path_call": [
+    {
+      "va": "0x100011f4",
+      "rva": "0x11f4",
+      "file_offset": "0x5f4",
+      "bytes": "8d 85 88 fb ff ff",
+      "instruction": "lea eax, [ebp - 0x478]",
+      "llvm": "lea\teax, [ebp - 0x478]"
+    },
+    {
+      "va": "0x100011fa",
+      "rva": "0x11fa",
+      "file_offset": "0x5fa",
+      "bytes": "68 04 01 00 00",
+      "instruction": "push 0x104",
+      "llvm": "push\t0x104"
+    },
+    {
+      "va": "0x100011ff",
+      "rva": "0x11ff",
+      "file_offset": "0x5ff",
+      "bytes": "50",
+      "instruction": "push eax",
+      "llvm": "push\teax"
+    },
+    {
+      "va": "0x10001200",
+      "rva": "0x1200",
+      "file_offset": "0x600",
+      "bytes": "6a 00",
+      "instruction": "push 0",
+      "llvm": "push\t0x0"
+    },
+    {
+      "va": "0x10001202",
+      "rva": "0x1202",
+      "file_offset": "0x602",
+      "bytes": "ff 15 18 b0 01 10",
+      "instruction": "call dword ptr [0x1001b018]",
+      "llvm": "call\tdword ptr [0x1001b018]"
+    }
+  ],
+  "copy_function_load": [
+    {
+      "va": "0x1000125f",
+      "rva": "0x125f",
+      "file_offset": "0x65f",
+      "bytes": "8b 35 3c b0 01 10",
+      "instruction": "mov esi, dword ptr [0x1001b03c]",
+      "llvm": "mov\tesi, dword ptr [0x1001b03c]"
+    }
+  ],
+  "host_copy": [
+    {
+      "va": "0x10001274",
+      "rva": "0x1274",
+      "file_offset": "0x674",
+      "bytes": "6a 01",
+      "instruction": "push 1",
+      "llvm": "push\t0x1"
+    },
+    {
+      "va": "0x10001276",
+      "rva": "0x1276",
+      "file_offset": "0x676",
+      "bytes": "68 18 06 02 10",
+      "instruction": "push 0x10020618",
+      "llvm": "push\t0x10020618"
+    },
+    {
+      "va": "0x1000127b",
+      "rva": "0x127b",
+      "file_offset": "0x67b",
+      "bytes": "8d 85 88 fb ff ff",
+      "instruction": "lea eax, [ebp - 0x478]",
+      "llvm": "lea\teax, [ebp - 0x478]"
+    },
+    {
+      "va": "0x10001281",
+      "rva": "0x1281",
+      "file_offset": "0x681",
+      "bytes": "50",
+      "instruction": "push eax",
+      "llvm": "push\teax"
+    },
+    {
+      "va": "0x10001282",
+      "rva": "0x1282",
+      "file_offset": "0x682",
+      "bytes": "ff d6",
+      "instruction": "call esi",
+      "llvm": "call\tesi"
+    }
+  ],
+  "exclusions": {
+    "prior_copy_call_rva": "0x1272",
+    "reason": "Same imported function with different arguments. The destination address is first pushed at 0x1276.",
+    "upstream_call_rva": "0x14b9",
+    "upstream_call_target_rva": "0x10f0"
+  },
+  "runtime_result": "Static evidence supplies the intended arguments and call target. It does not provide a return value, destination digest, or file-creation event.",
+  "following_instruction": [
+    {
+      "va": "0x10001284",
+      "rva": "0x1284",
+      "file_offset": "0x684",
+      "bytes": "8b 85 84 fb ff ff",
+      "instruction": "mov eax, dword ptr [ebp - 0x47c]",
+      "llvm": "mov\teax, dword ptr [ebp - 0x47c]"
+    }
+  ],
+  "result_register": "The next instruction, at RVA 0x1284, overwrites EAX with a stack value. This call site makes no test of the BOOL returned by CopyFileW.",
+  "host_copy_block_sha256": "98e08ee554a6ddc961c13a319dcaa2e44782480906aae2df8d69573627db4586"
+}

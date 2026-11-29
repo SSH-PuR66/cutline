@@ -2,9 +2,9 @@
 
 **Created and maintained by [Sergio Rodriguez (SSH-PuR66)](https://github.com/SSH-PuR66).**
 
-**[SHARDLOADER’s 72 KB MediumInstStart.exe](labs/shardloader-disk/README.md)**
+**[Inside SHARDLOADER’s CopyFileW call](labs/shardloader-disk/README.md)**
 
-Acronis pictured the host at 1,538 KB and the destination at 72 KB. Two related captures give both paths the same SHA-256. The case identifies which results belong to which DLL. [Read the case](https://sergrdz.pages.dev/labs/binary-boundary/shardloader-disk/).
+A 16-byte block in the hash-verified Campaign I DLL identifies the source buffer, destination path and Windows copy call. The captured file sizes tell a different part of the story. [Read the case](https://sergrdz.pages.dev/labs/binary-boundary/shardloader-disk/).
 
 **[Why SHARDLOADER checks a Windows event](labs/shardloader-event/README.md)**
 

@@ -1,46 +1,46 @@
-SHARDLOADER v1.0 | Campaign I | MediumInstStart.exe
+SHARDLOADER · Campaign I · host executable copy
+SolidPDFCreator.dll  SHA-256 ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a
+PE32 / i386; 181,760 bytes; preferred image base 0x10000000.
+Capstone 5.0.7 and LLVM version 22.1.8 decoded the file without executing it.
+The first column is an RVA in hexadecimal. Memory operands use preferred VAs.
 
-Figure 8: x86 instruction (process VA)
-6f1014b9  e8 32 fc ff ff   call 0x6f1010f0
+Source buffer, passed to KERNEL32!GetModuleFileNameW
+11f4   8d 85 88 fb ff ff  lea eax, [ebp - 0x478]
+11fa   68 04 01 00 00     push 0x104
+11ff   50                 push eax
+1200   6a 00              push 0
+1202   ff 15 18 b0 01 10  call dword ptr [0x1001b018]
 
-The signed little-endian rel32 is -974. The next instruction is at
-0x6f1014be, so the destination is 0x6f1014be - 0x3ce = 0x6f1010f0.
-Acronis annotates the internal call as "Persistence and Staging".
-This instruction identifies a waypoint after the event check. Its target
-is internal, not the address of the Windows file-copy function.
+Binding used by both subsequent file copies
+125f   8b 35 3c b0 01 10  mov esi, dword ptr [0x1001b03c]
 
-Figure 9: decompiler transcription (two nonadjacent statements)
-GetModuleFileNameW(0, Filename, 0x104u);
-CopyFileW(Filename, L"C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe", 1);
+First copy call at RVA 0x1272, before the destination below is pushed.
+Second copy, targeting MediumInstStart.exe
+1274   6a 01              push 1
+1276   68 18 06 02 10     push 0x10020618
+127b   8d 85 88 fb ff ff  lea eax, [ebp - 0x478]
+1281   50                 push eax
+1282   ff d6              call esi
 
-Here double backslashes are C string escaping. Filename is the same local
-buffer at both sites. Passing zero for the module returns the path of the
-current process executable. The last argument asks Windows to fail if the
-destination already exists. Figure 9 prints neither the copy instruction's
-address or bytes nor a post-call result. Its directory path is literal.
+Next instruction
+1284   8b 85 84 fb ff ff  mov eax, dword ptr [ebp - 0x47c]
 
-Figure 10: Explorer observation
-Folder     C:\ProgramData\IDM\logs
-Name       MediumInstStart
-Type       Application
-Size       72 KB
-Column     Date modified
-Value      5/14/2025 12:59 PM
+The instruction at RVA 0x1282 is at raw file offset 0x682.
+The PE import descriptor maps IAT slot 0x1001b03c to KERNEL32.dll!CopyFileW.
+The immediate 0x10020618 refers to a NUL-terminated UTF-16LE string
+at file offset 0x1f618: C:\ProgramData\IDM\logs\MediumInstStart.exe
+Both LEAs refer to the same stack buffer at [ebp-0x478]. Right-to-left
+argument pushes supply fail-if-exists, the destination, then the source.
+The next instruction overwrites EAX. A runtime return value, file creation
+and destination SHA-256 for this execution are not present in this static record.
 
-Explorer shows the short display name and a rounded size. The extension
-comes from Figure 9. The modification time does not date this copy.
-The acquired destination's hash and creation time are unknown.
+Contiguous bytes from RVA 0x1274 through 0x1283, SHA-256
+98e08ee554a6ddc961c13a319dcaa2e44782480906aae2df8d69573627db4586
 
-Cross-check with the exact DLL's Triage static report
+Public corroboration
 https://tria.ge/260702-lkvvhsft9x/static1
-Its kernel32 import list includes GetModuleFileNameW and CopyFileW.
-The import names supply neither the address nor the encoding of the branch
-that uses the MediumInstStart.exe destination.
-
-Campaign I image comparison
-Figure 2:  Project Proposal   Application   1,538 KB
-Figure 10: MediumInstStart    Application      72 KB
-Triage records fcf4efa82d477c924d42cc6b71aa672ab2381ca256769925ae34dabe2e77e025
-at 1,574,184 bytes. The two pictured sizes rule out byte identity
-between the pictured files. The Figure 10 destination digest is unknown.
-For separate captures with measured matching digests, see report-check.txt.
+https://www.acronis.com/en/tru/posts/mustang-panda-targets-indias-government-and-energy-sectors/
+Acronis Figure 8 shows a different call. At its runtime VA 0x6f1014b9,
+E8 32 FC FF FF reaches 0x6f1010f0, the routine that contains the later copy.
+Acronis Figures 2 and 10 show application sizes of 1,538 KB and 72 KB.
+The related Myanmar sandbox comparisons appear in report-check.txt.

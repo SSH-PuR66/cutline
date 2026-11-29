@@ -4,7 +4,9 @@
     "variant": "v1.0",
     "campaign": "I",
     "dll": "SolidPDFCreator.dll",
-    "dll_sha256_reported": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a"
+    "dll_sha256_reported": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a",
+    "dll_sha256_measured": "ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a",
+    "size_bytes": 181760
   },
   "target": {
     "destination": "C:\\ProgramData\\IDM\\logs\\MediumInstStart.exe",
@@ -78,11 +80,17 @@
       "GetModuleFileNameW",
       "CopyFileW"
     ],
-    "destination_argument_source": "Acronis Figure 9 (decompiler)",
-    "instruction_va": null,
-    "instruction_bytes": null,
+    "destination_argument_source": "Verified UTF-16LE literal in the exact PE image",
+    "instruction_va": "0x10001282",
+    "instruction_bytes": "ff d6",
     "copy_return_value": null,
-    "remark": "The Triage PE import record contains the function names. The address in the instruction object belongs to a different, upstream call."
+    "remark": "ESI holds the resolved KERNEL32!CopyFileW import. The next instruction overwrites its BOOL return in EAX.",
+    "instruction_rva": "0x1282",
+    "file_offset": "0x682",
+    "destination_literal_va": "0x10020618",
+    "source_buffer": "[ebp-0x478]",
+    "iat_slot_va": "0x1001b03c",
+    "static_worksheet": "copy-site.json"
   },
   "related_captures": {
     "campaign": "Myanmar, September 2025",

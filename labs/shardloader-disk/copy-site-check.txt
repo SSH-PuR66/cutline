@@ -1,0 +1,5 @@
+Excerpt: host path buffer [ebp-0x478], destination RVA 0x20618, fail-if-exists 1.
+RVA 0x1282: ff d6 calls ESI. The next instruction overwrites EAX.
+16-byte argument and call block SHA-256: 98e08ee554a6ddc961c13a319dcaa2e44782480906aae2df8d69573627db4586
+PE verified: 181,760 bytes, SHA-256 ebd533de7ca16daa70093b0b1084fb6136b6ba091d6ee0e4199762581e1b2e5a.
+Matched all 12 instruction rows, both KERNEL32 imports, and the UTF-16LE destination.
