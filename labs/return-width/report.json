@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "symbol": "canonical_boolean",
+  "toolchain": {
+    "clang": "clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+    "llvm_objdump": "LLVM version 22.1.8"
+  },
+  "caller_source_sha256": "f2e56e1e67b0f84eed63bcdc858a0a3b8db7bc20d8e2fc34a4dd3fe079c5e816",
+  "fixture_source_sha256": "46fffc6d27929a4f0ef55412a3a8639467a28d3c01647c67096c3fcf8069aba9",
+  "builds": [
+    {
+      "optimization": "O0",
+      "fixture_sha256": "bae4800a36c7ea488be36ea2232e37cc1431a9e7cbb6fe0238d32cd345bd750d",
+      "caller_sha256": "25d1846e564c47f08c75c599f2b3f31871437ff7187b8689d11031f6c1e34bb1",
+      "ghidra_return_type": "uint",
+      "inputs_tested": 256,
+      "differing_interpretations": 254,
+      "signed_mismatches": 0,
+      "unsigned_mismatches": 0,
+      "groups": [
+        {
+          "first": 0,
+          "last": 0,
+          "signed": 0,
+          "unsigned": 0
+        },
+        {
+          "first": 1,
+          "last": 1,
+          "signed": 1,
+          "unsigned": 1
+        },
+        {
+          "first": 2,
+          "last": 255,
+          "signed": -1,
+          "unsigned": 4294967295
+        }
+      ],
+      "disassembly": {
+        "signed_widen": [
+          "180001000: 48 83 ec 28 sub rsp, 0x28",
+          "180001004: ff 15 b6 10 00 00 call qword ptr [rip + 0x10b6] # 0x1800020c0",
+          "18000100a: 48 98 cdqe",
+          "18000100c: 48 83 c4 28 add rsp, 0x28",
+          "180001010: c3 ret"
+        ],
+        "unsigned_widen": [
+          "180001020: 48 83 ec 28 sub rsp, 0x28",
+          "180001024: ff 15 96 10 00 00 call qword ptr [rip + 0x1096] # 0x1800020c0",
+          "18000102a: 89 c0 mov eax, eax",
+          "18000102c: 48 83 c4 28 add rsp, 0x28",
+          "180001030: c3 ret"
+        ]
+      }
+    },
+    {
+      "optimization": "O2",
+      "fixture_sha256": "27b3d6256af582636d29f0bc424d0c9c4eaea95e8643ad55d5cb052e2de34117",
+      "caller_sha256": "5e0d142b5993d4de2115fd406109104d719e9dd6e2a710732da83d72fbc77ada",
+      "ghidra_return_type": "ulonglong",
+      "inputs_tested": 256,
+      "differing_interpretations": 254,
+      "signed_mismatches": 0,
+      "unsigned_mismatches": 0,
+      "groups": [
+        {
+          "first": 0,
+          "last": 0,
+          "signed": 0,
+          "unsigned": 0
+        },
+        {
+          "first": 1,
+          "last": 1,
+          "signed": 1,
+          "unsigned": 1
+        },
+        {
+          "first": 2,
+          "last": 255,
+          "signed": -1,
+          "unsigned": 4294967295
+        }
+      ],
+      "disassembly": {
+        "signed_widen": [
+          "180001000: 48 83 ec 28 sub rsp, 0x28",
+          "180001004: ff 15 b6 10 00 00 call qword ptr [rip + 0x10b6] # 0x1800020c0",
+          "18000100a: 48 98 cdqe",
+          "18000100c: 48 83 c4 28 add rsp, 0x28",
+          "180001010: c3 ret"
+        ],
+        "unsigned_widen": [
+          "180001020: 48 83 ec 28 sub rsp, 0x28",
+          "180001024: ff 15 96 10 00 00 call qword ptr [rip + 0x1096] # 0x1800020c0",
+          "18000102a: 89 c0 mov eax, eax",
+          "18000102c: 48 83 c4 28 add rsp, 0x28",
+          "180001030: c3 ret"
+        ]
+      }
+    }
+  ]
+}
